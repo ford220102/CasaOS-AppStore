@@ -30,10 +30,11 @@ runs:
 
     - name: Install Python dependencies
       shell: bash
+      env:
+        ACTION_DIR: ${{ github.action_path }}
       run: |
         set -euo pipefail
-        python -m pip install --upgrade pip
-        pip install PyYAML
+        python -m pip install --require-hashes --only-binary=:all: -r "$ACTION_DIR/requirements.txt"
 
     - name: Run validation
       id: validate
