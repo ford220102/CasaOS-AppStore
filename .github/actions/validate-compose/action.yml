@@ -46,25 +46,7 @@ runs:
         SKIP_COMPOSE_CONFIG: ${{ inputs.skip-compose-config }}
       run: |
         set -euo pipefail
-        if [[ "$REPORT_JSON" == *        args=()
-        if [[ "$SKIP_COMPOSE_CONFIG" == 'true' ]]; then
-          args+=(--skip-compose-config)
-        fi
-        python3 "$ACTION_DIR/scripts/validate_compose.py" \
-          --app-path "${APP_PATH}" \
-          --report-json "${REPORT_JSON}" \
-          "${args[@]}"
-        echo "report-json=${REPORT_JSON}" >> "$GITHUB_OUTPUT"
-\n'* || "$REPORT_JSON" == *        args=()
-        if [[ "$SKIP_COMPOSE_CONFIG" == 'true' ]]; then
-          args+=(--skip-compose-config)
-        fi
-        python3 "$ACTION_DIR/scripts/validate_compose.py" \
-          --app-path "${APP_PATH}" \
-          --report-json "${REPORT_JSON}" \
-          "${args[@]}"
-        echo "report-json=${REPORT_JSON}" >> "$GITHUB_OUTPUT"
-\r'* ]]; then
+        if [[ "$REPORT_JSON" == *$'\n'* || "$REPORT_JSON" == *$'\r'* ]]; then
           echo "Output path must be a single line" >&2
           exit 1
         fi

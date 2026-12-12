@@ -44,47 +44,11 @@ runs:
         REPORT_TITLE: ${{ inputs.report-title }}
       run: |
         set -euo pipefail
-        if [[ "$OUTPUT_ZIP" == *        python3 "$ACTION_DIR/scripts/build_store_v1.py" \
-          --source "${SOURCE_DIR}" \
-          --output-zip "${OUTPUT_ZIP}" \
-          --report-json "${REPORT_JSON}" \
-          --report-title "${REPORT_TITLE}"
-        STATUS="$(python3 -c 'import json, sys; from pathlib import Path; report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")); print(report.get("status", "unknown"))' "${REPORT_JSON}")"
-        echo "output-zip=${OUTPUT_ZIP}" >> "$GITHUB_OUTPUT"
-        echo "report-json=${REPORT_JSON}" >> "$GITHUB_OUTPUT"
-        echo "status=${STATUS}" >> "$GITHUB_OUTPUT"
-\n'* || "$OUTPUT_ZIP" == *        python3 "$ACTION_DIR/scripts/build_store_v1.py" \
-          --source "${SOURCE_DIR}" \
-          --output-zip "${OUTPUT_ZIP}" \
-          --report-json "${REPORT_JSON}" \
-          --report-title "${REPORT_TITLE}"
-        STATUS="$(python3 -c 'import json, sys; from pathlib import Path; report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")); print(report.get("status", "unknown"))' "${REPORT_JSON}")"
-        echo "output-zip=${OUTPUT_ZIP}" >> "$GITHUB_OUTPUT"
-        echo "report-json=${REPORT_JSON}" >> "$GITHUB_OUTPUT"
-        echo "status=${STATUS}" >> "$GITHUB_OUTPUT"
-\r'* ]]; then
+        if [[ "$OUTPUT_ZIP" == *$'\n'* || "$OUTPUT_ZIP" == *$'\r'* ]]; then
           echo "Output path must be a single line" >&2
           exit 1
         fi
-        if [[ "$REPORT_JSON" == *        python3 "$ACTION_DIR/scripts/build_store_v1.py" \
-          --source "${SOURCE_DIR}" \
-          --output-zip "${OUTPUT_ZIP}" \
-          --report-json "${REPORT_JSON}" \
-          --report-title "${REPORT_TITLE}"
-        STATUS="$(python3 -c 'import json, sys; from pathlib import Path; report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")); print(report.get("status", "unknown"))' "${REPORT_JSON}")"
-        echo "output-zip=${OUTPUT_ZIP}" >> "$GITHUB_OUTPUT"
-        echo "report-json=${REPORT_JSON}" >> "$GITHUB_OUTPUT"
-        echo "status=${STATUS}" >> "$GITHUB_OUTPUT"
-\n'* || "$REPORT_JSON" == *        python3 "$ACTION_DIR/scripts/build_store_v1.py" \
-          --source "${SOURCE_DIR}" \
-          --output-zip "${OUTPUT_ZIP}" \
-          --report-json "${REPORT_JSON}" \
-          --report-title "${REPORT_TITLE}"
-        STATUS="$(python3 -c 'import json, sys; from pathlib import Path; report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")); print(report.get("status", "unknown"))' "${REPORT_JSON}")"
-        echo "output-zip=${OUTPUT_ZIP}" >> "$GITHUB_OUTPUT"
-        echo "report-json=${REPORT_JSON}" >> "$GITHUB_OUTPUT"
-        echo "status=${STATUS}" >> "$GITHUB_OUTPUT"
-\r'* ]]; then
+        if [[ "$REPORT_JSON" == *$'\n'* || "$REPORT_JSON" == *$'\r'* ]]; then
           echo "Output path must be a single line" >&2
           exit 1
         fi
