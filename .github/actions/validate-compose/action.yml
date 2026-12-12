@@ -30,18 +30,32 @@ runs:
 
     - name: Install Python dependencies
       shell: bash
+      env:
+        ACTION_DIR: ${{ github.action_path }}
       run: |
         set -euo pipefail
-        python -m pip install --upgrade pip
-        pip install PyYAML
+        python -m pip install --require-hashes --only-binary=:all: -r "$ACTION_DIR/requirements.txt"
 
     - name: Run validation
       id: validate
       shell: bash
+      env:
+        ACTION_DIR: ${{ github.action_path }}
+        APP_PATH: ${{ inputs.app-path }}
+        REPORT_JSON: ${{ inputs.report-json }}
+        SKIP_COMPOSE_CONFIG: ${{ inputs.skip-compose-config }}
       run: |
         set -euo pipefail
-        python3 "${{ github.action_path }}/scripts/validate_compose.py" \
-          --app-path "${{ inputs.app-path }}" \
-          --report-json "${{ inputs.report-json }}" \
-          ${{ inputs.skip-compose-config == 'true' && '--skip-compose-config' || '' }}
-        echo "report-json=${{ inputs.report-json }}" >> "$GITHUB_OUTPUT"
+        if [[ "$REPORT_JSON" == *$'\n'* || "$REPORT_JSON" == *$'\r'* ]]; then
+          echo "Output path must be a single line" >&2
+          exit 1
+        fi
+        args=()
+        if [[ "$SKIP_COMPOSE_CONFIG" == 'true' ]]; then
+          args+=(--skip-compose-config)
+        fi
+        python3 "$ACTION_DIR/scripts/validate_compose.py" \
+          --app-path "${APP_PATH}" \
+          --report-json "${REPORT_JSON}" \
+          "${args[@]}"
+        echo "report-json=${REPORT_JSON}" >> "$GITHUB_OUTPUT"

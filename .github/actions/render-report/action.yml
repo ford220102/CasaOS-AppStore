@@ -25,10 +25,19 @@ runs:
     - name: Render HTML report
       id: render
       shell: bash
+      env:
+        ACTION_DIR: ${{ github.action_path }}
+        REPORT_JSON: ${{ inputs.report-json }}
+        REPORT_HTML: ${{ inputs.report-html }}
+        REPORT_TITLE: ${{ inputs.title }}
       run: |
         set -euo pipefail
-        python3 "${{ github.action_path }}/scripts/render_report.py" \
-          --input "${{ inputs.report-json }}" \
-          --output "${{ inputs.report-html }}" \
-          --title "${{ inputs.title }}"
-        echo "report-html=${{ inputs.report-html }}" >> "$GITHUB_OUTPUT"
+        if [[ "$REPORT_HTML" == *$'\n'* || "$REPORT_HTML" == *$'\r'* ]]; then
+          echo "Output path must be a single line" >&2
+          exit 1
+        fi
+        python3 "$ACTION_DIR/scripts/render_report.py" \
+          --input "${REPORT_JSON}" \
+          --output "${REPORT_HTML}" \
+          --title "${REPORT_TITLE}"
+        echo "report-html=${REPORT_HTML}" >> "$GITHUB_OUTPUT"
