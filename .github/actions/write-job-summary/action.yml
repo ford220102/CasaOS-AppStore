@@ -15,8 +15,12 @@ runs:
   steps:
     - name: Write summary
       shell: bash
+      env:
+        ACTION_DIR: ${{ github.action_path }}
+        SUMMARY_TITLE: ${{ inputs.title }}
+        REPORT_JSONS: ${{ inputs.report-jsons }}
       run: |
         set -euo pipefail
-        python3 "${{ github.action_path }}/scripts/write_job_summary.py" \
-          --title "${{ inputs.title }}" \
-          --report-jsons "${{ inputs.report-jsons }}"
+        python3 "$ACTION_DIR/scripts/write_job_summary.py" \
+          --title "${SUMMARY_TITLE}" \
+          --report-jsons "${REPORT_JSONS}"
